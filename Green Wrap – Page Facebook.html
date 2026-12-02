@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Green Wrap | Facebook</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+    <style>
+        :root {
+            --bg: #f0ede2;
+            --ink: #1c2b21;
+            --mut: #5b6a5f;
+            --card: #fff;
+            --g: #1f4d2e;
+            --g2: #2e8b57;
+            --k: #d4a66a;
+            --line: #e4dcc8;
+            --on: #fff;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0b130e;
+                --ink: #f1ede0;
+                --mut: #a9b8ac;
+                --card: #17261c;
+                --line: #2a3d30;
+                --g: #2e8b57;
+                --g2: #5fbf8a
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0b130e;
+            --ink: #f1ede0;
+            --mut: #a9b8ac;
+            --card: #17261c;
+            --line: #2a3d30;
+            --g: #2e8b57;
+            --g2: #5fbf8a
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 15px/1.5 "DM Sans", Arial, sans-serif
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Bricolage Grotesque", Georgia, serif;
+            margin: 0
+        }
+
+        .top {
+            background: var(--card);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .w {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 16px
+        }
+
+        .cover {
+            height: clamp(150px, 30vw, 300px);
+            background: linear-gradient(120deg, #1f4d2e, #2e8b57);
+            border-radius: 0 0 12px 12px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 0 5%
+        }
+
+        .cover h2 {
+            color: #fff;
+            font-size: clamp(24px, 5.5vw, 52px);
+            font-weight: 800;
+            line-height: 1.05
+        }
+
+        .cover svg {
+            position: absolute;
+            right: 5%;
+            bottom: -8%;
+            height: 85%;
+            opacity: .95
+        }
+
+        .id {
+            display: flex;
+            gap: 18px;
+            align-items: flex-end;
+            margin-top: -44px;
+            position: relative;
+            padding-bottom: 14px;
+            flex-wrap: wrap
+        }
+
+        .av {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: var(--g);
+            border: 5px solid var(--card);
+            display: grid;
+            place-items: center;
+            flex: none
+        }
+
+        .av svg {
+            width: 72px
+        }
+
+        .nm {
+            flex: 1;
+            min-width: 220px
+        }
+
+        .nm h1 {
+            font-size: clamp(26px, 4vw, 34px);
+            font-weight: 800
+        }
+
+        .nm p {
+            margin: 2px 0 0;
+            color: var(--mut)
+        }
+
+        .act {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 8px;
+            padding: 9px 16px;
+            font: 700 14px inherit;
+            font-family: inherit;
+            cursor: pointer;
+            background: var(--g);
+            color: var(--on);
+            text-decoration: none;
+            display: inline-block
+        }
+
+        .btn.s {
+            background: var(--bg);
+            color: var(--ink)
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid var(--k);
+            outline-offset: 2px
+        }
+
+        .tabs {
+            display: flex;
+            gap: 4px;
+            border-top: 1px solid var(--line);
+            overflow-x: auto
+        }
+
+        .tabs span {
+            padding: 12px 16px;
+            font-weight: 700;
+            color: var(--mut);
+            white-space: nowrap
+        }
+
+        .tabs .on {
+            color: var(--g2);
+            border-bottom: 3px solid var(--g2)
+        }
+
+        .main {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 16px;
+            padding: 16px 16px 40px;
+            align-items: start
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            padding: 16px;
+            margin-bottom: 16px
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 10px
+        }
+
+        .info {
+            display: flex;
+            gap: 10px;
+            margin: 8px 0;
+            color: var(--ink)
+        }
+
+        .info i {
+            font-style: normal;
+            width: 22px;
+            flex: none
+        }
+
+        .ph {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px
+        }
+
+        .ph .av {
+            width: 42px;
+            height: 42px;
+            border-width: 2px
+        }
+
+        .ph .av svg {
+            width: 24px
+        }
+
+        .ph b {
+            display: block;
+            line-height: 1.2
+        }
+
+        .ph small {
+            color: var(--mut)
+        }
+
+        .post pre {
+            white-space: pre-wrap;
+            font: inherit;
+            margin: 0 0 12px
+        }
+
+        .vis {
+            border-radius: 10px;
+            padding: clamp(18px, 4vw, 36px);
+            aspect-ratio: 16/10;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #fff;
+            font-family: "Bricolage Grotesque", Georgia, serif
+        }
+
+        .vis strong {
+            font-size: clamp(24px, 5vw, 44px);
+            line-height: 1.05;
+            font-weight: 800
+        }
+
+        .vis small {
+            font: 500 14px "DM Sans", Arial, sans-serif;
+            opacity: .9
+        }
+
+        .a {
+            background: #1f4d2e
+        }
+
+        .b {
+            background: #d4a66a;
+            color: #1f3322
+        }
+
+        .c {
+            background: #2e8b57
+        }
+
+        .d {
+            background: #b98550
+        }
+
+        .e {
+            background: #17261c
+        }
+
+        .f {
+            background: #ecd9b8;
+            color: #1f3322
+        }
+
+        .cnt {
+            display: flex;
+            justify-content: space-between;
+            color: var(--mut);
+            font-size: 13px;
+            padding: 10px 2px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .rx {
+            display: flex;
+            gap: 4px;
+            padding-top: 6px
+        }
+
+        .rx button {
+            flex: 1;
+            background: none;
+            border: 0;
+            border-radius: 8px;
+            padding: 8px;
+            font: 700 14px inherit;
+            font-family: inherit;
+            color: var(--mut);
+            cursor: pointer
+        }
+
+        .rx button:hover {
+            background: var(--bg)
+        }
+
+        .rx button:focus-visible {
+            outline: 3px solid var(--k)
+        }
+
+        .rx button.on {
+            color: var(--g2)
+        }
+
+        .note {
+            text-align: center;
+            color: var(--mut);
+            font-size: 12px;
+            padding: 0 16px 30px
+        }
+
+        @media(max-width:800px) {
+            .main {
+                grid-template-columns: 1fr
+            }
+
+            .av {
+                width: 100px;
+                height: 100px
+            }
+
+            .id {
+                margin-top: -34px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top">
+        <div class="w" style="padding:0">
+            <div class="cover">
+                <h2>Emballez bien.<br>Emballez vert.</h2><svg viewBox="0 0 120 100" aria-hidden="true">
+                    <rect x="10" y="30" width="100" height="62" rx="4" fill="#d4a66a" />
+                    <path d="M10 30 20 8h80l10 22z" fill="#b98550" />
+                    <rect x="38" y="48" width="44" height="22" rx="11" fill="#1f4d2e" />
+                    <path d="M60 52c5 0 8 4 8 8-5 0-8-3-8-8zm0 0c-5 0-8 4-8 8 5 0 8-3 8-8z" fill="#7fd1a0" />
+                </svg>
+            </div>
+            <div class="w">
+                <div class="id">
+                    <div class="av"><svg viewBox="0 0 120 100" aria-hidden="true">
+                            <rect x="10" y="30" width="100" height="62" rx="4" fill="#d4a66a" />
+                            <path d="M10 30 20 8h80l10 22z" fill="#b98550" />
+                            <rect x="38" y="48" width="44" height="22" rx="11" fill="#1f4d2e" />
+                            <path d="M60 52c5 0 8 4 8 8-5 0-8-3-8-8zm0 0c-5 0-8 4-8 8 5 0 8-3 8-8z" fill="#7fd1a0" />
+                        </svg></div>
+                    <div class="nm">
+                        <h1>Green Wrap</h1>
+                        <p>15 K mentions J’aime · 15,2 K abonnés</p>
+                    </div>
+                    <div class="act"><button class="btn" id="lk">J’aime la Page</button><a class="btn s"
+                            href="https://wa.me/">Envoyer un message</a></div>
+                </div>
+                <div class="tabs"><span class="on">Publications</span><span>À
+                        propos</span><span>Photos</span><span>Offres</span><span>Avis</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="w">
+        <div class="main">
+            <aside>
+                <div class="card">
+                    <h3>Présentation</h3>
+                    <p style="margin:0 0 8px">Emballages alimentaires écologiques, personnalisés au logo de votre
+                        restaurant. Kraft, fibres et matières compostables.</p>
+                    <div class="info"><i>📦</i><span>Emballage et conditionnement</span></div>
+                    <div class="info"><i>📍</i><span>Mahdia, Tunisie</span></div>
+                    <div class="info"><i>🚚</i><span>Livraison à Mahdia, Monastir et Sousse</span></div>
+                    <div class="info"><i>💬</i><span>Devis gratuit sur WhatsApp</span></div>
+                    <div class="info"><i>🎁</i><span>−15 % sur la première commande</span></div>
+                </div>
+                <div class="card">
+                    <h3>Catalogue</h3>
+                    <div class="info"><span>Boîte burger · 0,45 DT</span></div>
+                    <div class="info"><span>Boîte pizza · 0,90 DT</span></div>
+                    <div class="info"><span>Gobelet café · 0,25 DT</span></div>
+                    <div class="info"><span>Boîte sandwich et wrap · 0,35 DT</span></div>
+                    <div class="info"><span>Barquette salade · 0,60 DT</span></div>
+                    <div class="info"><span>Boîte pâtisserie · 0,70 DT</span></div>
+                    <small style="color:var(--mut)">Prix par pièce, à partir de 500 pièces.</small>
+                </div>
+            </aside>
+            <section id="feed"></section>
+        </div>
+    </div>
+    <p class="note">Maquette de présentation : chiffres d’exemple, non réels.</p>
+    <script>
+        var P = [
+            {c: "a", t: "Emballez bien. Emballez vert.", s: "Lancement", d: "Il y a 2 j", l: "1,2 K", m: "86", x: "Green Wrap est né à Mahdia 🌱\n\nDes boîtes, gobelets et barquettes écologiques, en kraft et en fibres compostables, personnalisés au logo de votre restaurant.\n\nVotre repas mérite un emballage qui fait du bien à la planète et à votre image.\n\n📍 Livraison à Mahdia, Monastir et Sousse\n👉 Devis gratuit sur WhatsApp\n\n#GreenWrap #EmballageEcologique #Mahdia"},
+            {c: "e", t: "Green Wrap Club", s: "Basic 49 · Plus 99 · VIP 199 DT / mois", d: "Il y a 5 j", l: "964", m: "72", x: "Rejoignez le Green Wrap Club 💚\n\n🌱 Green Basic · 49 DT/mois · −5 %\n🌿 Green Plus · 99 DT/mois · −10 %, livraison prioritaire 48 h, personnalisation logo gratuite\n🌳 Green VIP · 199 DT/mois · −15 %, livraison 24 h, conseiller dédié, éditions limitées\n\nMoins cher, livré plus vite, et une image écolo pour votre restaurant.\n\n#GreenWrapClub #Restaurant #Tunisie"},
+            {c: "b", t: "Boîte burger · 0,45 DT", s: "Carton kraft, 12×12×7 cm", d: "Il y a 1 sem", l: "738", m: "41", x: "La boîte burger Green Wrap 🍔\n\nCarton kraft solide, 12×12×7 cm, à partir de 0,45 DT la pièce (dès 500 pièces).\n\nVotre logo dessus, et le burger arrive chaud et bien présenté.\n\n👉 Calculez votre devis en 2 minutes sur WhatsApp\n\n#Burger #Kraft #FastFoodTunisie"},
+            {c: "a", t: "−15 % sur votre 1re commande", s: "+ 1er mois du Club offert", d: "Il y a 1 sem", l: "1,5 K", m: "118", x: "Offre de lancement 🎁\n\n−15 % sur votre première commande\n+ le premier mois du Green Wrap Club offert.\n\nPour les premiers restaurants et cafés qui nous font confiance à Mahdia, Monastir et Sousse.\n\n👉 Écrivez-nous sur WhatsApp\n\n#OffreDeLancement #GreenWrap"},
+            {c: "c", t: "Pourquoi le kraft ?", s: "Naturel et solide", d: "Il y a 2 sem", l: "512", m: "29", x: "Pourquoi choisir le kraft ? 🌿\n\n✔ Matière naturelle\n✔ Solide pour les plats chauds\n✔ Image écologique et soignée pour votre restaurant\n✔ Personnalisable avec votre logo\n\nVos clients remarquent l’emballage. Faites-leur remarquer votre engagement.\n\n#Kraft #ZeroPlastique"},
+            {c: "b", t: "Votre logo sur chaque boîte", s: "Gratuit pour les 20 premiers restaurants", d: "Il y a 2 sem", l: "689", m: "53", x: "Votre logo, gratuit 🎨\n\nLa personnalisation est offerte aux 20 premiers restaurants partenaires.\n\nUn emballage à votre image, c’est de la publicité qui voyage jusqu’à la maison de vos clients.\n\n👉 Envoyez-nous votre logo en message privé\n\n#Packaging #Restaurant"},
+            {c: "d", t: "Gobelet café · 0,25 DT", s: "Pack café, 25 cl", d: "Il y a 3 sem", l: "431", m: "22", x: "Le café à emporter, version écolo ☕\n\nGobelet Green Wrap 25 cl, à partir de 0,25 DT la pièce.\n\nPour les cafés et les restaurants qui veulent un emballage cohérent du premier café au dernier dessert.\n\n👉 Devis sur WhatsApp\n\n#Café #Mahdia"},
+            {c: "f", t: "Votre devis en 2 minutes", s: "Produit + quantité + formule", d: "Il y a 3 sem", l: "377", m: "35", x: "Un devis simple et rapide ⏱️\n\n1. Choisissez votre produit\n2. Indiquez la quantité (dès 500 pièces)\n3. Choisissez votre formule\n\nVous recevez l’estimation et vous nous l’envoyez sur WhatsApp.\n\nPrix indicatifs, confirmés après étude de vos besoins."}
+        ];
+        var logo = '<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="10" y="30" width="100" height="62" rx="4" fill="#d4a66a"/><path d="M10 30 20 8h80l10 22z" fill="#b98550"/><rect x="38" y="48" width="44" height="22" rx="11" fill="#1f4d2e"/></svg>';
+        var f = document.getElementById('feed');
+        P.forEach(function (p) {
+            var a = document.createElement('article'); a.className = 'card post';
+            a.innerHTML = '<div class="ph"><div class="av">' + logo + '</div><div><b>Green Wrap</b><small>' + p.d + ' · 🌐</small></div></div><pre></pre><div class="vis ' + p.c + '"><small>Green Wrap</small><strong>' + p.t + '</strong><small>' + p.s + '</small></div><div class="cnt"><span>👍💚 ' + p.l + '</span><span>' + p.m + ' commentaires</span></div><div class="rx"><button class="lk">J’aime</button><button>Commenter</button><button class="cp">Copier le texte</button></div>';
+            a.querySelector('pre').textContent = p.x;
+            a.querySelector('.lk').onclick = function () {this.classList.toggle('on')};
+            a.querySelector('.cp').onclick = function () {var b = this; try {navigator.clipboard.writeText(p.x).then(function () {b.textContent = 'Texte copié'}, function () { })} catch (e) { } };
+            f.appendChild(a)
+        });
+        document.getElementById('lk').onclick = function () {this.textContent = this.textContent === 'J’aime la Page' ? 'Page aimée ✓' : 'J’aime la Page'};
+    </script>
+</body>
+
+</html>
